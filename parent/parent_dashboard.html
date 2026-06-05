@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parent Dashboard - SPEDaily</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Poppins', sans-serif; background:#f8f9fa; }
+  .topbar { background:#343a40; color:#fff; padding:10px 20px; display:flex; justify-content:space-between; align-items:center; margin-left:240px; }
+  .topbar h5 { margin: 0; font-size: 1rem; }
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div><strong>SPEDaily System</strong></div>
+  <div><h5>Welcome, <strong>Puan Zalina</strong> (Parent)</h5></div>
+</div>
+
+<!-- Sidebar -->
+<aside class="bg-dark text-white p-3"
+  style="width:240px;height:100vh;position:fixed;left:0;top:0;overflow-y:auto;z-index:1000;">
+  <h4 class="text-center mb-3">SPEDaily</h4>
+  <hr class="border-light">
+
+  <ul class="nav flex-column">
+    <li class="nav-item mb-1">
+      <a class="nav-link text-white bg-primary" href="parent_dashboard.html">
+        <i class="bi bi-house-door me-2"></i>Dashboard
+      </a>
+    </li>
+
+    <li class="nav-item mb-1">
+      <a class="nav-link text-white" href="parent_view_report.html">
+        <i class="bi bi-journal-check me-2"></i>View Reports
+      </a>
+    </li>
+  </ul>
+
+  <hr class="border-light">
+  <a href="../index.html" class="btn btn-danger w-100">
+    <i class="bi bi-box-arrow-right me-1"></i>Logout
+  </a>
+</aside>
+
+<div style="margin-left:260px; padding:24px;">
+  <div class="container-fluid">
+    <h2 class="mb-4"><i class="bi bi-people-fill"></i> Welcome, Puan Zalina</h2>
+
+    <div class="row">
+      <div class="col-md-8">
+        <div class="card shadow-sm p-4 mb-4">
+          <h5 class="text-secondary mb-3"><i class="bi bi-info-circle"></i> Parent Portal</h5>
+          <p>This portal allows parents to easily monitor student performance, view academic progress reports, and check teacher feedback.</p>
+        </div>
+
+        <div class="card shadow-sm p-4">
+          <h5 class="text-primary mb-3"><i class="bi bi-person-heart"></i> Child Details</h5>
+          <div class="row align-items-center">
+            <div class="col-md-3 text-center mb-3 mb-md-0">
+              <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 100px; height: 100px; font-size: 2.5rem;">MA</div>
+            </div>
+            <div class="col-md-9">
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item"><b>Name:</b> Muhammad Ali</li>
+                <li class="list-group-item"><b>IC Number:</b> 150101-01-5555</li>
+                <li class="list-group-item"><b>OKU Number:</b> OKU12345</li>
+                <li class="list-group-item"><b>OKU Category:</b> Masalah Pembelajaran</li>
+                <li class="list-group-item"><b>Current Session:</b> Sesi 2026/2027</li>
+                <li class="list-group-item"><b>Current Class:</b> 1 Arif</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-3 text-end">
+            <a href="parent_view_report.html" class="btn btn-primary"><i class="bi bi-journal-text"></i> View Progress Reports</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

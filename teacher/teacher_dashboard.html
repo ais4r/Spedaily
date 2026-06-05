@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teacher Dashboard - SPEDaily</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Poppins', sans-serif; background:#f8f9fa; }
+  .topbar { background:#343a40; color:#fff; padding:10px 20px; display:flex; justify-content:space-between; align-items:center; margin-left:240px; }
+  .topbar h5 { margin: 0; font-size: 1rem; }
+  canvas { max-height: 250px; }
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div><strong>SPEDaily System</strong></div>
+  <div><h5>Welcome, <strong>Cikgu Aminah</strong> (Staff)</h5></div>
+</div>
+
+<!-- Sidebar -->
+<aside class="bg-dark text-white p-3"
+  style="width:240px;height:100vh;position:fixed;left:0;top:0;overflow-y:auto;z-index:1000;">
+  <h4 class="text-center mb-3">SPEDaily</h4>
+  <hr class="border-light">
+
+  <ul class="nav flex-column">
+    <li class="nav-item mb-1">
+      <a class="nav-link text-white bg-primary" href="teacher_dashboard.html">
+        <i class="bi bi-house-door me-2"></i>Dashboard
+      </a>
+    </li>
+
+    <li class="nav-item mb-1">
+      <a class="nav-link text-white" href="teacher_weekly_report.html">
+        <i class="bi bi-journal-text me-2"></i>Weekly Reports
+      </a>
+    </li>
+
+    <li class="nav-item mb-1">
+      <a class="nav-link text-white" href="teacher_students.html">
+        <i class="bi bi-people me-2"></i>My Students
+      </a>
+    </li>
+  </ul>
+
+  <hr class="border-light">
+  <a href="../index.html" class="btn btn-danger w-100">
+    <i class="bi bi-box-arrow-right me-1"></i>Logout
+  </a>
+</aside>
+
+<div style="margin-left:260px; padding:24px;">
+  <div class="container-fluid">
+    <h2 class="mb-4"><i class="bi bi-person-circle"></i> Welcome, Cikgu Aminah</h2>
+
+    <div class="card shadow-sm p-4 mb-4">
+      <h5 class="text-secondary mb-3"><i class="bi bi-info-circle"></i> Teacher Dashboard</h5>
+      <p>Here you can view your students’ weekly performance and progress levels (Tahap Penguasaan - TP).</p>
+    </div>
+
+    <div class="card shadow-sm p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="text-primary"><i class="bi bi-bar-chart-line"></i> Tahap Penguasaan (TP) Summary</h5>
+        <a href="teacher_weekly_report.html" class="btn btn-sm btn-outline-primary">
+          <i class="bi bi-journal-text"></i> View All Reports
+        </a>
+      </div>
+
+      <div class="table-responsive mb-4">
+        <table class="table table-bordered align-middle text-center">
+          <thead class="table-light">
+            <tr>
+              <th>TP Level</th>
+              <th>Description</th>
+              <th>Total Reports</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TP1</strong></td>
+              <td>Belum Menguasai</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td><strong>TP2</strong></td>
+              <td>Menguasai Sebahagian</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td><strong>TP3</strong></td>
+              <td>Menguasai dengan Bimbingan</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <td><strong>TP4</strong></td>
+              <td>Menguasai dengan Baik</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <td><strong>TP5</strong></td>
+              <td>Menguasai Sepenuhnya</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td><strong>TP6</strong></td>
+              <td>Menguasai Secara Konsisten dan Kreatif</td>
+              <td>1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <canvas id="tpChart" height="120"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ChartJS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('tpChart');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['TP1', 'TP2', 'TP3', 'TP4', 'TP5', 'TP6'],
+    datasets: [{
+      label: 'Number of Reports',
+      data: [1, 2, 4, 3, 2, 1],
+      backgroundColor: [
+        '#f8d7da', '#ffe5b4', '#fff3cd', '#d1e7dd', '#cfe2ff', '#e2d5f5'
+      ],
+      borderColor: '#999',
+      borderWidth: 1
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+  }
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
